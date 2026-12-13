@@ -7,12 +7,12 @@
 
 Summary: A GNU collection of binary utilities
 Name: cross-i486-binutils
-Version: 2.46
+Version: 2.47
 Release: 1
 License: GPLv3+
 URL: https://github.com/sailfishos/binutils
 Source: %{name}-%{version}.tar.bz2
-Source1: binutils_2.46-3ubuntu2.debian.tar.gz
+Source1: binutils_2.47-6ubuntu1.debian.tar.gz
 Source2: binutils-2.19.50.0.1-output-format.sed
 Patch2: binutils-2.32-asneeded.patch
 
@@ -170,7 +170,7 @@ CFLAGS="$CFLAGS -O0 -ggdb2"
 %configure \
   --build=%{_target_platform} --host=%{_target_platform} \
   --target=%{binutils_target} \
-%if !%{isnative} 
+%if !%{isnative}
   --enable-targets=%{_host} \
   --with-sysroot=%{_prefix}/%{binutils_target}/sys-root \
   --program-prefix=%{cross} \
@@ -269,7 +269,7 @@ rm -f %{buildroot}%{_libdir}/*.la
 grep '^#define BFD_ARCH_SIZE 64$' %{buildroot}%{_includedir}/bfd.h
 %endif
 # Fix multilib conflicts of generated values by __WORDSIZE-based expressions.
-%ifarch %{ix86} x86_64 
+%ifarch %{ix86} x86_64
 sed -i -e '/^#include "ansidecl.h"/{p;s~^.*$~#include <bits/wordsize.h>~;}' \
     -e 's/^#define BFD_DEFAULT_TARGET_SIZE \(32\|64\) *$/#define BFD_DEFAULT_TARGET_SIZE __WORDSIZE/' \
     -e 's/^#define BFD_HOST_64BIT_LONG [01] *$/#define BFD_HOST_64BIT_LONG (__WORDSIZE == 64)/' \
